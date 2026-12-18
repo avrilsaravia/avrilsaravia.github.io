@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avi">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3a1230">
+<title>Avi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA a calm beauty-clinic study app: plum night ground, blush cards, one hot-pink accent
+   TYPE Fraunces for titles and big numbers, Manrope for text */
+:root{color-scheme:light dark;--plum:#3a1230;--plum2:#55203f;--bg:light-dark(#fbf3f4,#1a0b16);--card:light-dark(#fff,#2a1424);--card2:light-dark(#f6e4e8,#361b2f);--line:light-dark(#ecd5db,#4a2742);--ink:light-dark(#2a0f22,#f8e9ee);--mute:light-dark(#8a6878,#bf9fb0);--acc:#ff4f8b;--blush:#f7d3dc;--ok:light-dark(#178a5b,#4fd39a);--bad:light-dark(#d23b4b,#ff7d8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--plum);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:20px;background:radial-gradient(1200px 700px at 20% 10%,#6b2852 0,transparent 60%),var(--plum)}
+.phone{width:400px;height:min(860px,100%);border-radius:52px;border:11px solid #12050e;box-shadow:0 40px 90px -30px #000,0 0 0 1px #6b3a5c;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);position:relative;flex:none}
+.side{width:340px;color:#f7dbe3}
+.side h1{font-size:44px;color:#fff;margin-bottom:14px}
+.side p{color:#e6bccb;margin:0 0 18px}
+.side ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.side li{display:flex;gap:10px;align-items:flex-start}
+.side li b{color:#fff}
+.side small{display:block;margin-top:22px;color:#c993aa;font-size:13px}
+@media(max-width:1000px){.side{display:none}}
+@media(max-width:700px){.stage{padding:0}.phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:20px}
+.scr::-webkit-scrollbar{display:none}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--mute);padding:6px 0;min-height:50px}
+.tabs button.on{color:var(--acc)}
+.pad{padding:0 18px}
+.sec{margin:22px 18px 10px;font-size:13px;font-weight:800;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.sec button{color:var(--acc);font-weight:800;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--acc);color:#fff;font-weight:800}
+.btn.g{background:var(--card2);color:var(--ink)}
+.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--card2);font-size:13px;font-weight:700}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.top{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 8px}
+.top h2{font-size:26px;flex:1}
+.back{width:40px;height:40px;border-radius:50%;background:var(--card2);display:grid;place-items:center}
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+<div class="stage">
+  <div class="side">
+    <h1>Avi</h1>
+    <p>Tu app para la prueba de ingreso a la EUTM, armada con todo el material del curso.</p>
+    <ul>
+      <li><svg class="i"><use href="#i-book"/></svg><span><b>12 temas</b> con lo esencial, para leer o escuchar.</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span><b>310 preguntas reales</b> de las pruebas 2019 a 2025.</span></li>
+      <li><svg class="i"><use href="#i-spark"/></svg><span><b>Tutora con IA</b> para charlar por llamada.</span></li>
+      <li><svg class="i"><use href="#i-cards"/></svg><span><b>Tarjetas</b> que repiten lo que más te cuesta.</span></li>
+    </ul>
+    <small>En el iPhone: abrila en Safari → Compartir → Agregar a pantalla de inicio.</small>
+  </div>
+  <div class="phone">
+    <div class="scr" id="scr"></div>
+    <nav class="tabs" id="tabs">
+      <button data-go="hoy" class="on"><svg class="i"><use href="#i-home"/></svg>Inicio</button>
+      <button data-go="temas"><svg class="i"><use href="#i-book"/></svg>Temas</button>
+      <button data-go="sim"><svg class="i"><use href="#i-check"/></svg>Simulacro</button>
+      <button data-go="tutora"><svg class="i"><use href="#i-spark"/></svg>Tutora</button>
+      <button data-go="cards"><svg class="i"><use href="#i-cards"/></svg>Tarjetas</button>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="15" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</svg>
+
+<style>
+.hero{background:var(--plum);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 22px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ff4f8b55,transparent 70%)}
+.hrow{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.emma{width:84px;height:84px;cursor:pointer;border-radius:50%;flex:none;background:var(--plum2) center/cover;border:3px solid var(--blush);display:grid;place-items:center;color:var(--blush);position:relative}
+.emma small{position:absolute;bottom:-6px;background:var(--acc);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:9px}
+.hero h1{font-size:30px}
+.hero p{margin:2px 0 0;color:#f3c6d4;font-size:14px}
+.count{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;z-index:1}
+.count div{background:#ffffff14;border:1px solid #ffffff22;border-radius:18px;padding:10px 12px}
+.count b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1}
+.count span{font-size:12px;color:#f3c6d4}
+.goal{margin:-14px 18px 0;position:relative;z-index:2;display:flex;align-items:center;gap:14px}
+.ring{width:62px;height:62px;flex:none}
+.goal h3{font-size:18px}
+.goal p{margin:2px 0 0;font-size:13px}
+.plan{display:grid;gap:8px;padding:0 18px}
+.plan .card{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;width:100%}
+.dot{width:40px;height:40px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.plan b{display:block;font-size:15px}
+.plan span{font-size:13px}
+.weak{display:flex;gap:8px;overflow-x:auto;padding:0 18px;scrollbar-width:none}
+.datebox{display:flex;gap:8px;align-items:center;margin-top:10px}
+.datebox input{background:#ffffff1a;border-color:#ffffff33;color:#fff;padding:8px 12px;font-size:16px;flex:1}
+</style>
+<template id="v-hoy">
+  <div class="hero">
+    <div class="hrow">
+      <label class="emma" id="emma" title="Cambiar foto">
+        <svg class="i"><use href="#i-cam"/></svg><small>Emma</small>
+        <input type="file" accept="image/*" id="emmaIn" hidden>
+      </label>
+      <div><p id="saludo">Hola</p><h1>Avi, vas a entrar.</h1></div>
+    </div>
+    <div class="count">
+      <div><b id="cDias">–</b><span id="cDiasL">días al examen</span></div>
+      <div><b id="cRacha">0</b><span>días seguidos</span></div>
+      <div><b id="cPct">0%</b><span>aciertos</span></div>
+    </div>
+    <div class="datebox" id="dateBox"><span style="font-size:13px;color:#f3c6d4">Fecha del examen</span><input type="date" id="examDate"></div>
+  </div>
+  <div class="card goal">
+    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--card2)" stroke-width="4"/><circle id="ringV" cx="18" cy="18" r="15.5" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg>
+    <div style="flex:1"><h3>Meta de hoy</h3><p class="mute" id="goalT">20 preguntas · llevás 0</p></div>
+    <button class="btn" data-go="sim" data-mode="rapido" style="padding:0 16px">Dale</button>
+  </div>
+  <div class="pad" style="margin-top:14px"><a class="callcard" style="margin:0;width:100%;text-decoration:none" href="https://claude.ai/artifact/F6qbeRTiaFdUtRku9ec7aY#tutora"><span class="cico"><svg class="i"><use href="#i-phone"/></svg></span><span><b>Llamar a tu tutora</b><small>Estudiá charlando, como por teléfono</small></span></a></div>
+  <div class="sec">Tu plan de hoy</div>
+  <div class="plan" id="plan"></div>
+  <div class="sec">Donde más fallás</div>
+  <div class="weak" id="weak"></div>
+  <div class="sec">Frase del día</div>
+  <div class="pad"><div class="card" style="background:var(--card2);border:0"><p style="margin:0;font-family:Fraunces,serif;font-size:19px;line-height:1.3" id="frase"></p></div></div>
+</template>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 18px}
+.tcard{text-align:left;border-radius:22px;padding:14px;color:#fff;min-height:122px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tcard b{font-family:Fraunces,serif;font-size:18px;line-height:1.1}
+.tcard small{font-size:12px;opacity:.9;font-weight:700}
+.tcard .bar{background:#ffffff33}.tcard .bar i{background:#fff}
+.srch{position:relative;margin:0 18px 12px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.srch input{padding-left:44px;border-radius:999px}
+.thead{color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 22px;border-radius:0 0 30px 30px}
+.thead .back{background:#ffffff26;color:#fff}
+.thead h2{font-size:32px;margin:16px 0 6px}
+.thead p{margin:0;opacity:.9;font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.acts button{background:#ffffff22;border-radius:16px;padding:10px 6px;font-size:12.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;min-height:64px}
+.pts{list-style:none;margin:0;padding:0 18px;display:grid;gap:8px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:15px;display:flex;gap:10px}
+.pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;margin-top:8px}
+.pts li b{color:var(--acc)}
+.glos{padding:0 18px;display:grid;gap:8px}
+.glos div{border-bottom:1px solid var(--line);padding:8px 0}
+.glos b{display:block}
+</style>
+<template id="v-temas">
+  <div class="top"><h2>Temas</h2><span class="chip" id="temasPct">0 de 12</span></div>
+  <div class="srch"><svg class="i"><use href="#i-search"/></svg><input id="q" placeholder="Buscar un concepto: mitocondria, pH, LH…" autocomplete="off"></div>
+  <div id="srchRes" class="glos"></div>
+  <div class="tgrid" id="tgrid"></div>
+</template>
+
+<style>
+.qwrap{padding:0 18px}
+.qhead{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 10px}
+.qhead .bar{flex:1}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.qtxt{font-size:20px;font-weight:700;line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 14px;font-size:15.5px;width:100%;transition:border-color .15s,background .15s}
+.opt i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}.opt.ok i{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}.opt.no i{background:var(--bad);color:#fff}
+.fb{margin-top:14px;display:grid;gap:10px}
+.why{background:var(--card2);border-radius:18px;padding:14px;font-size:15px;white-space:pre-wrap}
+.row{display:flex;gap:8px}
+.row .btn{flex:1}
+.modes{display:grid;gap:10px;padding:0 18px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;width:100%}
+.mode .dot{width:52px;height:52px;border-radius:18px}
+.mode b{display:block;font-size:17px}
+.mode span{font-size:13.5px}
+.res{text-align:center;padding:30px 18px}
+.res .big{font-size:72px;color:var(--acc)}
+.tlist{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
+.tlist button{padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.save{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.save.on{color:var(--acc)}.save.on svg{fill:var(--acc)}
+</style>
+<template id="v-sim">
+  <div class="top"><h2>Simulacro</h2><span class="chip" id="simN">310 preguntas reales</span></div>
+  <p class="pad mute" style="margin:0 0 14px;font-size:14px">Las preguntas son de las pruebas de ingreso 2019 a 2025, con la respuesta correcta oficial.</p>
+  <div class="modes">
+    <button class="card mode" data-mode="rapido"><span class="dot" style="background:var(--acc)"><svg class="i"><use href="#i-spark"/></svg></span><div><b>Repaso rápido</b><span class="mute">10 preguntas al azar, con explicación</span></div></button>
+    <button class="card mode" data-mode="examen"><span class="dot" style="background:var(--plum)"><svg class="i"><use href="#i-clock"/></svg></span><div><b>Examen completo</b><span class="mute">40 preguntas con cronómetro, nota al final</span></div></button>
+    <button class="card mode" data-mode="errores"><span class="dot" style="background:#c2416b"><svg class="i"><use href="#i-check"/></svg></span><div><b>Mis errores</b><span class="mute" id="errN">Las que fallaste, hasta que te salgan</span></div></button>
+    <button class="card mode" data-mode="guardadas"><span class="dot" style="background:#8a4fb5"><svg class="i"><use href="#i-star"/></svg></span><div><b>Guardadas</b><span class="mute" id="savN">Las que marcaste con estrella</span></div></button>
+  </div>
+  <div class="sec">Practicar un tema</div>
+  <div class="tlist" id="tlist"></div>
+</template>
+
+<style>
+.chat{padding:0 18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 14px;border-radius:20px;font-size:15px;white-space:pre-wrap;line-height:1.45}
+.msg.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.sugs{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px;scrollbar-width:none}
+.sugs button{flex:none;padding:9px 13px;border-radius:999px;background:var(--card2);font-size:13.5px;font-weight:700}
+.compose{position:sticky;bottom:0;background:var(--bg);padding:10px 18px 4px;display:flex;gap:8px;align-items:flex-end}
+.compose textarea{resize:none;border-radius:22px;min-height:48px;max-height:120px}
+.compose .btn{width:48px;padding:0;flex:none}
+.tsel{display:flex;gap:6px;overflow-x:auto;padding:0 18px 8px;scrollbar-width:none}
+.tsel button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700}
+.tsel button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.callcard{display:flex;align-items:center;gap:14px;margin:4px 18px 14px;width:calc(100% - 36px);text-align:left;background:linear-gradient(120deg,var(--acc),#c2416b);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 24px -12px var(--acc)}
+.callcard b{display:block;font-family:Fraunces,serif;font-size:20px}.callcard small{font-size:13px;opacity:.92}
+.cico{width:48px;height:48px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;flex:none;animation:pulse 2s ease-in-out infinite}
+.vpanel{margin:0 18px 12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.vlist{display:grid;gap:8px}
+.vlist button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;background:var(--card2);font-weight:700;font-size:14.5px;border:2px solid transparent;min-height:48px}
+.vlist button.on{border-color:var(--acc)}
+.vlist small{font-weight:600;color:var(--mute);margin-left:auto}
+.call{position:absolute;inset:0;z-index:20;background:radial-gradient(500px 420px at 50% 28%,#7a2a5c 0,transparent 70%),var(--plum);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(30px + env(safe-area-inset-top,0px)) 22px calc(26px + env(safe-area-inset-bottom,0px));text-align:center}
+.call[hidden]{display:none}
+.call .who{font-size:13px;color:#f3c6d4;font-weight:700}
+.call h2{font-size:32px;margin:4px 0 2px}
+.call .st{font-size:14px;color:#f3c6d4;min-height:21px}
+.orb{width:168px;height:168px;border-radius:50%;margin:30px 0 22px;background:radial-gradient(circle at 35% 30%,#ffd1e0,#ff4f8b 55%,#8c1f55);box-shadow:0 0 0 0 #ff4f8b66;display:grid;place-items:center;transition:transform .3s}
+.orb svg{width:60px;height:60px;color:#fff}
+.call.speak .orb{animation:pulse 1.2s ease-in-out infinite}
+.call.listen .orb{animation:ring 1.6s ease-out infinite;transform:scale(.92)}
+.call.think .orb{animation:spin 2.4s linear infinite;opacity:.85}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 22px #ff4f8b22}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #ffffff55}100%{box-shadow:0 0 0 34px #ffffff00}}
+@keyframes spin{to{filter:hue-rotate(40deg)}}
+.cap{flex:1;width:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;scrollbar-width:none;min-height:60px}
+.cap p{margin:0;font-size:15.5px;line-height:1.4;color:#fff}
+.cap p.u{color:#f3c6d4;font-style:italic}
+.cin{width:100%;margin-top:12px;background:#ffffff1a;border-color:#ffffff33;color:#fff;border-radius:22px;resize:none;min-height:52px}
+.cin::placeholder{color:#f3c6d4}
+.hint{font-size:12.5px;color:#f3c6d4;margin:6px 0 0}
+.cbtns{display:flex;gap:26px;margin-top:16px;align-items:center}
+.cbtns button{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;color:#fff}
+.cbtns .mic{width:78px;height:78px;background:#fff;color:var(--plum)}
+.cbtns .mic.on{background:var(--acc);color:#fff}
+.cbtns .end{background:#e5394b}
+.cbtns svg{width:28px;height:28px}
+</style>
+<template id="v-tutora">
+  <div class="top"><h2>Tutora</h2><span class="chip"><svg class="i" style="width:15px;height:15px"><use href="#i-spark"/></svg>IA</span></div>
+  <div class="pad"><div class="card" style="text-align:center;padding:26px 18px">
+    <div class="cico" style="margin:0 auto 14px;width:72px;height:72px;background:var(--acc);color:#fff"><svg class="i" style="width:34px;height:34px"><use href="#i-spark"/></svg></div>
+    <h3 style="font-size:24px;margin-bottom:6px">Tu tutora con IA</h3>
+    <p class="mute" style="margin:0 0 18px">Charlá con ella por chat o en llamada. Se abre en Claude.</p>
+    <a class="btn w" href="https://claude.ai/artifact/F6qbeRTiaFdUtRku9ec7aY#tutora" style="text-decoration:none"><svg class="i"><use href="#i-phone"/></svg>Llamar a tu tutora</a>
+    <a class="btn g w" href="https://claude.ai/artifact/F6qbeRTiaFdUtRku9ec7aY#tutora" style="text-decoration:none;margin-top:10px"><svg class="i"><use href="#i-send"/></svg>Escribirle</a>
+  </div></div>
+  <div class="sec">Voz para escuchar los temas</div>
+  <div class="vpanel" style="margin-top:0"><p class="mute" style="margin:0 0 10px;font-size:13px">Tocá una para escucharla y elegila.</p><div id="vlist" class="vlist"></div></div>
+</template>
+
+<style>
+.fc{margin:6px 18px 0;perspective:1200px;height:330px}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px}
+.face.f{background:var(--plum);color:#fff}
+.face.b{background:var(--card);border:2px solid var(--acc);transform:rotateY(180deg)}
+.face small{font-weight:800;font-size:12px;opacity:.75}
+.face p{margin:0;font-family:Fraunces,serif;font-size:25px;line-height:1.2}
+.face.b p{font-family:Manrope,sans-serif;font-size:18px;font-weight:600}
+.fcact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 18px 0}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 18px 0;text-align:center}
+.boxes div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.boxes b{font-family:Fraunces,serif;font-size:22px;display:block}
+.boxes span{font-size:12px;color:var(--mute)}
+</style>
+<template id="v-cards">
+  <div class="top"><h2>Tarjetas</h2><span class="chip" id="fcN"></span></div>
+  <div class="tsel" id="fcsel"></div>
+  <div class="fc" id="fc"><div class="fci"><div class="face f"><small id="fcT"></small><p id="fcQ"></p><small>Tocá para ver la respuesta</small></div><div class="face b"><small id="fcT2" style="color:var(--acc)"></small><p id="fcA"></p></div></div></div>
+  <div class="fcact"><button class="btn g" id="fcNo">Repasar</button><button class="btn" id="fcOk">Me la sé</button></div>
+  <div class="boxes"><div><b id="b0">0</b><span>nuevas</span></div><div><b id="b1">0</b><span>repasando</span></div><div><b id="b2">0</b><span>dominadas</span></div></div>
+</template>
+
+<script>
+const TOP=[
+{id:'bio',n:'Biomoléculas',c:'#b8326a',p:[
+'Las <b>biomoléculas orgánicas</b> tienen carbono: glúcidos, lípidos, proteínas y ácidos nucleicos. Las <b>inorgánicas</b> son agua, sales minerales y gases.',
+'<b>Glúcidos</b>: formados por C, H y O. Monosacáridos (glucosa, fructosa, ribosa) → disacáridos (sacarosa, lactosa) → polisacáridos (almidón en plantas, <b>glucógeno</b> en animales, celulosa). Unión: enlace glucosídico.',
+'<b>Lípidos</b>: insolubles en agua. Triglicéridos (glicerol + 3 ácidos grasos, unidos por enlace éster) son la <b>reserva de energía</b>. Fosfolípidos forman membranas (cabeza polar, colas hidrofóbicas). El <b>colesterol</b> es precursor de hormonas esteroides.',
+'<b>Proteínas</b>: polímeros de aminoácidos unidos por <b>enlace peptídico</b> (covalente). Estructura primaria (secuencia), secundaria (α-hélice, β-lámina), terciaria (plegado) y cuaternaria (varias cadenas, ej. hemoglobina).',
+'Funciones de las proteínas: estructura (colágeno), enzimas, transporte (hemoglobina), defensa (anticuerpos), hormonas y receptores.',
+'<b>Ácidos nucleicos</b>: polímeros de <b>nucleótidos</b> (azúcar + fosfato + base nitrogenada). ADN: desoxirribosa, doble hélice, bases A-T y G-C. ARN: ribosa, una cadena, uracilo en lugar de timina.',
+'Regla de Chargaff: en el ADN la cantidad de A = T y de <b>G = C</b>. Ahí radica la información hereditaria.'],
+cards:[['¿Cuál es el polisacárido de reserva en animales?','Glucógeno (se guarda en hígado y músculo).'],['¿Qué enlace une a los aminoácidos?','Enlace peptídico, que es covalente.'],['¿Qué átomo NO tienen los monosacáridos?','Nitrógeno. Solo tienen C, H y O.'],['¿De qué está hecho un nucleótido?','Azúcar (pentosa) + grupo fosfato + base nitrogenada.'],['¿Qué base tiene el ARN y no el ADN?','Uracilo (reemplaza a la timina).'],['¿Precursor de las hormonas esteroides?','El colesterol.'],['¿Cómo se almacenan los lípidos para energía?','Como triglicéridos.'],['Estructura cuaternaria: ejemplo','Hemoglobina: varias cadenas polipeptídicas unidas.']]},
+{id:'agua',n:'Agua',c:'#2f7fb5',p:[
+'Una molécula de agua: <b>1 oxígeno unido a 2 hidrógenos</b> (los H no están unidos entre sí), por enlaces covalentes.',
+'Es <b>polar</b>: el oxígeno es más electronegativo y queda con carga parcial negativa; los hidrógenos, parcial positiva.',
+'Las moléculas de agua se unen entre sí por <b>enlaces (puentes) de hidrógeno</b>, que son interacciones débiles.',
+'Es el <b>solvente universal</b> porque forma interacciones débiles con sustancias polares e iónicas. Las sustancias apolares (grasas) son hidrofóbicas.',
+'Moléculas <b>anfipáticas</b> (como los fosfolípidos) tienen una parte polar y otra apolar.'],
+cards:[['¿Qué enlace une a las moléculas de agua entre sí?','Enlaces (puentes) de hidrógeno.'],['¿Por qué el agua es polar?','El O atrae más los electrones: queda δ– en el oxígeno y δ+ en los hidrógenos.'],['¿Por qué es el solvente universal?','Porque forma interacciones débiles con sustancias polares e iónicas.'],['¿Qué es una sustancia hidrofóbica?','Una apolar, que no se mezcla con el agua (ej. lípidos).']]},
+{id:'sol',n:'Soluciones',c:'#0f8a7e',p:[
+'Una <b>solución</b> es una mezcla homogénea de soluto (lo que se disuelve) y solvente.',
+'<b>Molaridad (M)</b> = moles de soluto / litros de solución. Moles = gramos / masa molar.',
+'<b>% m/V</b> = gramos de soluto en 100 mL de solución. Ej.: 5% m/V = 5 g cada 100 mL.',
+'<b>Normalidad (N)</b> = equivalentes / litro. N = M × n.º de H⁺ u OH⁻ que libera (ej. H₂SO₄ 1 M = 2 N).',
+'<b>ppm</b> = mg de soluto por litro (en soluciones acuosas).',
+'Dilución: <b>C₁ × V₁ = C₂ × V₂</b>.'],
+cards:[['Fórmula de molaridad','M = moles de soluto / litros de solución.'],['¿Cuántos g de NaOH (40 g/mol) para 500 mL 2 M?','1 mol en 0,5 L → 40 g.'],['¿Qué significa 5% m/V?','5 g de soluto cada 100 mL de solución.'],['H₂SO₄ 5 M, ¿cuántos N?','10 N (libera 2 H⁺).'],['Fórmula de dilución','C₁·V₁ = C₂·V₂.'],['Glucosa 1 M (180 g/mol), ¿cómo la preparo?','180 g en 1 L, o 90 g en 500 mL.']]},
+{id:'ph',n:'Ácidos, bases y pH',c:'#d1741f',p:[
+'Según <b>Brönsted</b>: un ácido <b>cede (dona) protones</b> H⁺; una base los acepta.',
+'<b>Neutralización</b>: ácido + base → sal + agua.',
+'El agua se disocia muy poco: [H⁺] × [OH⁻] = 10⁻¹⁴. Agua pura: pH 7.',
+'<b>pH = –log [H⁺]</b>. Menor a 7 es ácido, 7 neutro, <b>mayor a 7 básico</b>.',
+'Truco: si [H⁺] = 10⁻ˣ M, el pH es x. HCl 0,001 M = 10⁻³ → pH 3.',
+'Los <b>buffers</b> (soluciones amortiguadoras) resisten cambios de pH.'],
+cards:[['¿Qué es un ácido según Brönsted?','Una molécula capaz de ceder protones (H⁺).'],['pH de una solución básica','Mayor a 7.'],['pH de HCl 0,001 M','3 (porque [H⁺] = 10⁻³).'],['Ácido + base →','Sal + agua (neutralización).'],['¿Qué hace un buffer?','Amortigua los cambios de pH.']]},
+{id:'neuro',n:'Neurobiología',c:'#6a3fb5',p:[
+'La <b>neurona</b> tiene soma, dendritas (reciben) y axón (conduce). La <b>mielina</b> acelera la conducción.',
+'Tejido nervioso: neuronas + <b>células gliales</b> (astrocitos, oligodendrocitos en SNC, células de Schwann en SNP, microglía).',
+'<b>Potencial de acción</b>: la despolarización se da por <b>entrada de Na⁺</b>; la repolarización, por salida de K⁺.',
+'<b>Sinapsis</b> química: el impulso libera neurotransmisores (acetilcolina, noradrenalina, dopamina, serotonina, GABA) que se unen a receptores.',
+'SNC: encéfalo y médula. SNP: nervios y ganglios. <b>Autónomo</b>: simpático (lucha o huida, ↑ frecuencia cardíaca) y parasimpático (reposo y digestión).'],
+cards:[['¿Qué ion produce la despolarización?','Entrada de sodio (Na⁺) a la célula.'],['¿Y la repolarización?','Salida de potasio (K⁺).'],['¿Qué hace la mielina?','Aumenta la velocidad de conducción del impulso.'],['Simpático vs parasimpático','Simpático: lucha o huida. Parasimpático: reposo y digestión.'],['¿Qué forma mielina en el SNP?','Las células de Schwann.']]},
+{id:'cardio',n:'Sistema cardiovascular',c:'#d23b4b',p:[
+'Sangre: plasma + <b>glóbulos rojos</b> (transportan O₂ con hemoglobina), <b>glóbulos blancos</b> (defensa) y <b>plaquetas</b> (coagulación).',
+'El corazón tiene 4 cavidades. El <b>nodo sinusal</b> actúa como <b>marcapasos</b>.',
+'Ciclo cardíaco: <b>sístole</b> (contracción) y <b>diástole</b> (relajación). La válvula aórtica se abre en la sístole ventricular.',
+'<b>Presión arterial</b> = gasto cardíaco × resistencia periférica. Gasto cardíaco = frecuencia × volumen sistólico.',
+'El músculo liso vascular regula el diámetro de los vasos (vasoconstricción / vasodilatación).',
+'El simpático y la adrenalina <b>aumentan la frecuencia cardíaca</b>.'],
+cards:[['¿Quién es el marcapasos del corazón?','El nodo sinusal (sinoauricular).'],['¿Cuándo se abre la válvula aórtica?','Durante la sístole ventricular.'],['¿Qué transporta el O₂ en sangre?','La hemoglobina de los glóbulos rojos.'],['Fórmula de presión arterial','PA = gasto cardíaco × resistencia periférica.'],['¿Función de las plaquetas?','Coagulación (hemostasia).']]},
+{id:'dig',n:'Digesto-absorción',c:'#c48a12',p:[
+'Digestión: romper los alimentos en moléculas pequeñas para absorberlas.',
+'<b>Amilasa</b> (saliva y páncreas) digiere almidón. <b>Pepsina</b> (estómago) y <b>tripsina</b> (páncreas) digieren proteínas. <b>Lipasa</b> digiere grasas.',
+'El estómago secreta <b>ácido clorhídrico</b> (HCl).',
+'El <b>hígado produce bilis</b>, que emulsiona las grasas; se guarda en la vesícula.',
+'Los <b>hepatocitos</b> son células epiteliales especializadas.',
+'La absorción ocurre sobre todo en el <b>intestino delgado</b>, cuyo epitelio tiene vellosidades y microvellosidades.'],
+cards:[['¿Qué enzima digiere almidón?','La amilasa.'],['¿Qué produce el hígado?','La bilis.'],['¿Qué se secreta al estómago?','Ácido clorhídrico (HCl).'],['¿Dónde se absorbe la mayoría de los nutrientes?','En el intestino delgado.'],['¿Qué son los hepatocitos?','Células epiteliales especializadas del hígado.']]},
+{id:'repro',n:'Aparato reproductor',c:'#c2416b',p:[
+'Ovario: folículos con ovocitos; produce estrógeno y progesterona. Testículo: túbulos seminíferos (espermatozoides) y células de Leydig (testosterona).',
+'Los <b>gametos</b> son haploides: tienen <b>la mitad</b> de la información genética.',
+'Ciclo sexual femenino (~28 días): fase folicular, <b>ovulación por un pico de LH</b> (y FSH), fase lútea con progesterona.',
+'Fecundación en la trompa → cigoto → embrión (hasta la semana 8) → feto → recién nacido.'],
+cards:[['¿Qué provoca la ovulación?','Un aumento brusco (pico) de LH y FSH.'],['¿Cuánta información genética tiene el óvulo?','La mitad (es haploide).'],['¿Qué producen las células de Leydig?','Testosterona.'],['¿Hasta qué semana se habla de embrión?','Hasta la semana 8; después, feto.']]},
+{id:'horm',n:'Hormonas',c:'#2a8a4a',p:[
+'Hormona: mensajero químico que viaja por la sangre hasta una <b>célula diana</b> con receptores.',
+'Hormonas <b>proteicas/peptídicas</b> (hidrosolubles) se unen a receptores <b>de membrana</b>. Las <b>esteroides</b> (liposolubles) atraviesan la membrana y usan receptores intracelulares.',
+'Eje <b>hipotálamo → hipófisis</b> → glándulas: el hipotálamo libera hormonas que regulan a la hipófisis.',
+'Retroalimentación negativa: el exceso de hormona frena su propia producción.',
+'<b>Aldosterona</b> aumenta la reabsorción de sodio en el riñón.'],
+cards:[['¿Dónde actúan las hormonas peptídicas?','En receptores de la membrana de la célula diana.'],['¿Y las esteroides?','Receptores intracelulares (atraviesan la membrana).'],['¿Qué hace la aldosterona?','Aumenta la reabsorción de sodio.'],['¿Qué regula a la hipófisis?','El hipotálamo.']]},
+{id:'meta',n:'Metabolismo energético',c:'#e0601f',p:[
+'La <b>mitocondria</b> tiene <b>doble membrana</b> y es donde se produce la mayor parte del ATP.',
+'<b>Glucólisis</b> (en el citoplasma): degrada glucosa a 2 piruvatos, da 2 ATP.',
+'<b>Ciclo de Krebs</b> (matriz mitocondrial): oxida el acetil-CoA, libera CO₂ y genera NADH y FADH₂.',
+'<b>Cadena respiratoria</b> (membrana interna): usa el O₂ y produce la <b>mayor cantidad de ATP</b>.'],
+cards:[['¿Qué hace la glucólisis?','Degrada glucosa a piruvato (en el citoplasma).'],['¿Dónde se produce más ATP?','En la cadena respiratoria.'],['¿Cuántas membranas tiene la mitocondria?','Dos.'],['¿Dónde ocurre el ciclo de Krebs?','En la matriz mitocondrial.']]},
+{id:'inmune',n:'Respuesta inmune',c:'#2f6fb5',p:[
+'<b>Inmunidad innata</b> (inespecífica): es la primera en activarse. Barreras, macrófagos, neutrófilos, mastocitos, inflamación.',
+'<b>Inmunidad adquirida</b> (específica): linfocitos <b>T</b> (celular) y <b>B</b> (producen anticuerpos). Tiene memoria: es más eficiente ante una infección repetida.',
+'<b>Anticuerpos</b>: proteínas que reconocen antígenos.',
+'Inflamación: calor, rubor, tumor (hinchazón) y dolor. Los mastocitos liberan histamina.',
+'Inmunidad <b>activa</b>: la genera uno mismo (infección o vacuna). <b>Pasiva</b>: recibe anticuerpos ya hechos (leche materna, sueros).'],
+cards:[['¿Qué respuesta se activa primero?','La innata (inespecífica).'],['¿Qué células producen anticuerpos?','Los linfocitos B (plasmocitos).'],['Ventaja de la inmunidad adquirida','Tiene memoria: es más eficiente ante infecciones repetidas.'],['Vacuna: ¿inmunidad activa o pasiva?','Activa.'],['¿Qué liberan los mastocitos?','Histamina.']]},
+{id:'salud',n:'Salud pública',c:'#5b6b2a',p:[
+'<b>Salud pública</b>: todo lo que la sociedad construye colectivamente para mejorar la salud y la vida de la población.',
+'<b>Lalonde</b> (1974): determinantes de la salud = estilo de vida, biología humana, medio ambiente y sistema de asistencia sanitaria.',
+'En Uruguay, el <b>SNIS</b> (Sistema Nacional Integrado de Salud) se financia con el <b>FONASA</b>.',
+'El <b>Ministerio de Salud Pública</b> es la autoridad sanitaria: tiene el rol de rectoría.',
+'La <b>JUNASA</b> administra el seguro: entre otras cosas, extiende las órdenes de pago del FONASA.',
+'La <b>cuota salud</b> = cápita + metas asistenciales. El FNR cubre procedimientos de alta complejidad y baja prevalencia.'],
+cards:[['Determinantes de Lalonde','Estilo de vida, biología humana, medio ambiente y sistema sanitario.'],['¿Qué rol tiene el MSP en el SNIS?','Autoridad sanitaria, rectoría.'],['¿De qué se compone la cuota salud?','Cápita + metas asistenciales.'],['¿Qué cubre el FNR?','Procedimientos de alta complejidad y baja prevalencia.'],['¿Función de la JUNASA?','Administrar el seguro; extiende las órdenes de pago del FONASA.']]}
+];
+TOP.push({id:'otros',n:'Otros temas',c:'#6a5f7d',p:['Acá están las preguntas de <b>pruebas de años anteriores</b> sobre temas que <b>no figuran en el temario actual</b>: aparato respiratorio, riñón, músculo y hueso, anatomía e historia de la Universidad.','Sirven para practicar extra, pero <b>no son prioridad</b>. Primero dominá los otros 12 temas.','También aparecen mezcladas en el repaso rápido, el examen completo y las tarjetas.'],cards:[]});
+const FRASES=["Cada pregunta que respondés hoy es una que no te sorprende el día del examen.", "No tenés que estudiar todo hoy. Solo lo de hoy.", "Diez minutos también cuentan.", "Las que fallás ahora son las que vas a acertar después.", "Vas a ser una gran cosmetóloga. Primero, este examen.", "Constancia le gana a intensidad.", "Hoy un tema, mañana otro. Así se llega.", "Equivocarte acá es gratis. Aprovechalo.", "No hace falta que tengas ganas. Hace falta que empieces.", "Lo difícil hoy va a ser lo fácil de la semana que viene.", "Un poquito todos los días le gana a mucho un solo día.", "Emma confía en vos. Y Emma no confía en cualquiera.", "Estudiar cansado también suma. Descansar también.", "Cada tarjeta que te sabés es un paso más cerca.", "No te compares con nadie. Comparate con la Avi de ayer.", "Tu futuro consultorio empieza en esta silla.", "Repetir no es aburrido: es como se graba.", "Si hoy no entendiste algo, mañana lo vas a mirar con otros ojos.", "Una pregunta más y después un mate.", "El examen es un día. Lo que aprendés te queda para siempre.", "Respirá. Ya sabés más que hace una semana.", "No es suerte, es práctica.", "El día del examen te vas a agradecer este rato.", "Hoy no hace falta ser perfecta, solo constante.", "Lo que hoy cuesta, mañana sale solo.", "Leé, practicá, repetí. Así de simple, así de efectivo.", "Pequeños pasos, grandes cambios. Como en la piel.", "Tu cabeza es un músculo: hoy toca entrenarla.", "Una mitocondria no se rinde. Vos tampoco.", "Aprender también es cuidarte.", "Vas a entrar. Ahora a demostrarlo.", "Cada error te muestra exactamente qué estudiar.", "Cerrá el Instagram cinco minutos. Este rato es tuyo.", "Si Emma puede dormir 16 horas, vos podés estudiar 30 minutos.", "Hoy elegí un tema que te cueste. Ahí está lo bueno.", "Estudiar de a poco también es estudiar.", "Nadie nace sabiendo qué es el ciclo de Krebs.", "Confiá en el proceso. Está funcionando.", "Hoy suma más hacer algo que planear todo.", "La disciplina es acordarte de lo que querés.", "Te merecés estar donde querés estar.", "Un día a la vez, una pregunta a la vez.", "Lo que repasás hoy no se te olvida mañana.", "Pensá en tu primera paciente agradecida. Por ella también es esto.", "Las ganas vienen después de empezar.", "Ser constante es la parte linda del talento.", "Tu yo del futuro te está mirando y te dice gracias.", "Las que hoy ves difíciles, en febrero las vas a explicar vos.", "No dejes para mañana el repaso que te lleva cinco minutos.", "Lo estás haciendo mejor de lo que pensás.", "Un examen no define quién sos, pero hoy podés prepararte bien.", "Tomate un vaso de agua: ya sabés que es el solvente universal.", "Cada día que estudiás, la racha crece. Que no se corte.", "Hoy podés con una ronda de simulacro.", "Lo importante no es correr, es no parar.", "Aprendé como si se lo fueras a explicar a Emma.", "Si te trabás, pedile ayuda a la tutora. Para eso está.", "Hoy repasá tus errores: ahí está el oro.", "El cansancio pasa. Lo aprendido queda.", "Más vale entender un tema que memorizar tres.", "Cerrá los ojos, imaginá tu nombre en la lista de ingreso.", "Con paciencia se aprende todo. Hasta normalidad.", "Hoy un poco de química, mañana un poco de biología. Se arma solo.", "Estudiar es un regalo que te hacés a vos misma.", "Cuando dudes, volvé al resumen. Es corto a propósito.", "La piel se renueva cada mes. Vos podés renovarte cada día.", "Disfrutá cuando una pregunta te sale sin pensar: eso es aprender.", "No importa lo lento que vayas mientras no te detengas.", "Tus ganas de llegar son más fuertes que cualquier tema.", "Hoy hacé una cosa difícil y una fácil. Equilibrio.", "Saber pH no es magia: es práctica.", "Cada vez falta menos. Seguí.", "Darle hoy es elegir tu futuro.", "El que repasa, gana. La que repasa, entra.", "Hoy confiá un poquito más en vos.", "Si ayer no estudiaste, hoy es perfecto para volver.", "Hacé de este examen tu primer gran logro de la carrera.", "Tus neuronas están haciendo sinapsis nuevas ahora mismo.", "Eso que te sale mal hoy es lo que más vas a recordar.", "Sentate, abrí la app y que pase lo que tenga que pasar.", "Estudiar con un mate al lado es medio examen aprobado.", "Practicá como si fuera el examen. El examen se va a sentir como práctica.", "Lo que hacés hoy, aunque sea poquito, cuenta.", "Tenés todo lo que necesitás para lograrlo.", "Un tema dominado es un tema menos para preocuparte.", "Las ganas se entrenan igual que la memoria.", "No hay apuro. Hay constancia.", "Hoy te toca brillar un poquito más que ayer.", "Pensá en lo lejos que llegaste desde el primer día.", "Tu esfuerzo de hoy es tu tranquilidad del día del examen.", "Hasta Emma sabe que esta vez es en serio.", "Cada respuesta correcta es una pequeña victoria. Festejala.", "Aprender lleva tiempo. Y vos tenés ese tiempo.", "Mañana vas a saber algo que hoy no sabés.", "Tranquila, paso a paso, se llega.", "Hoy una tarjeta, mañana todo el mazo.", "Estudiar no te quita tiempo: te lo devuelve en oportunidades.", "Ya sos más capaz de lo que creías al empezar.", "La meta está cerca. No aflojes ahora.", "Avi, vas a entrar. Y lo vas a hacer con todo."];
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=Object.fromEntries(TOP.map(t=>[t.id,t]));
+let Q=[],MAT={},S;
+const K='aviEstudia.v1';
+function load(){try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}S.ans??={};S.days??=[];S.saved??=[];S.fc??={};S.read??=[];S.today??={d:'',n:0};S.chat??=[];}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function mark(){const t=today();if(!S.days.includes(t))S.days.push(t);if(S.today.d!==t)S.today={d:t,n:0};}
+function streak(){let n=0,d=new Date();const set=new Set(S.days);const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');if(!set.has(f(d)))d.setDate(d.getDate()-1);while(set.has(f(d))){n++;d.setDate(d.getDate()-1)}return n}
+function stats(t){let a=0,c=0;Q.forEach((q,i)=>{if(t&&q.t!==t)return;const r=S.ans[i];if(r){a++;if(r.c)c++}});return{a,c,n:t?Q.filter(q=>q.t===t).length:Q.length}}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+let tts=null,sample=null,dict=null,DH=null,dictBound=false;
+(async()=>{try{tts=await window.claude?.use?.('tts')}catch(e){}try{sample=await window.claude?.use?.('sample')}catch(e){}try{dict=await window.claude?.use?.('dictation')}catch(e){}})();
+
+/* ---- voz: voces de mujer del dispositivo (Safari las tiene) o voces de Claude ---- */
+const SS=window.speechSynthesis;
+const FEM=/paulina|m[oó]nica|marisol|soledad|isabela|isabel|helena|elvira|laura|lucia|luc[ií]a|sabina|angelica|ang[eé]lica|francisca|camila|valeria|google español|female|mujer|dalia|elena|esperanza|catalina|renata|lupe|penélope|penelope|conchita|paloma/i;
+function devVoices(){try{return (SS?.getVoices()||[]).filter(v=>/^es/i.test(v.lang))}catch(e){return[]}}
+function femVoices(){const all=devVoices();const f=all.filter(v=>FEM.test(v.name));const rank=v=>(/es-(AR|UY|419|MX|US)/i.test(v.lang)?0:1)+(/premium|enhanced|mejorad|natural|neural|online/i.test(v.name)?-4:0)+(/google/i.test(v.name)?-2:0)+(v.localService===false?-1:0);return f.sort((a,b)=>rank(a)-rank(b))}
+function curVoice(){if(S.voice2&&(!S.voice2.startsWith('c:')||tts))return S.voice2;if(tts)return 'c:airy';const f=femVoices()[0];return f?'d:'+f.name:''}
+let VG=0;
+function clean(t){return t.replace(/<[^>]+>/g,'').replace(/[*#_`]/g,'').replace(/→/g,', luego,').replace(/₂/g,'2').replace(/₄/g,'4').replace(/⁺/g,' más').replace(/⁻/g,' menos').replace(/¹⁴/g,'14').replace(/ⁿ/g,'n')}
+function stopVoice(){VG++;try{SS?.cancel()}catch(e){}try{tts?.stop()}catch(e){}}
+function say(text,opt={}){text=clean(text);const v=opt.voice||curVoice();stopVoice();const my=++VG;
+  return new Promise(res=>{
+    if(v.startsWith('d:')&&SS){const vo=devVoices().find(x=>x.name===v.slice(2));const parts=(text.match(/[^.!?]{1,260}[.!?]*/g)||[text]).reduce((a,x)=>{if(a.length&&(a[a.length-1]+x).length<240)a[a.length-1]+=x;else a.push(x);return a},[]);let i=0;
+      const next=()=>{if(i>=parts.length||my!==VG)return res();const u=new SpeechSynthesisUtterance(parts[i++].trim());if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='es-ES';u.rate=1.02;u.pitch=1;u.onend=next;u.onerror=()=>res();SS.speak(u)};next();return}
+    if(tts){tts.speak(text.slice(0,2000),{voice:v.startsWith('c:')?v.slice(2):'airy',language:'es'}).then(res,res);return}
+    if(SS){const u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.onend=res;u.onerror=res;SS.speak(u);return}
+    res()});}
+try{SS&&SS.addEventListener?.('voiceschanged',()=>{if(view==='tutora'&&!$('#vpanel')?.hidden)drawVoices()})}catch(e){}
+function drawVoices(){const L=$('#vlist');if(!L)return;const cur=curVoice();
+  const items=tts?[['airy','Suave'],['glassy','Clara'],['buttery','Cálida'],['rounded','Redonda']].map(([k,n])=>({id:'c:'+k,n:'Voz natural · '+n,s:'Recomendada'})):[];
+  femVoices().slice(0,4).forEach(v=>items.push({id:'d:'+v.name,n:v.name.replace(/\(.*\)/,'').trim(),s:'Del celular'}));
+  L.innerHTML=(items.length?items.map(x=>`<button data-v="${esc(x.id)}" class="${x.id===cur?'on':''}"><svg class="i" style="width:18px"><use href="#i-play"/></svg>${esc(x.n)}<small>${esc(x.s)}</small></button>`).join(''):'<p class="mute" style="margin:0">Este dispositivo no tiene voces en español. En el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → Español, y bajá "Paulina" o "Mónica".</p>')+(tts?'':'<p class="mute" style="margin:8px 0 0;font-size:12.5px">Para que suene más natural en el iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → Español → bajá la versión <b>Mejorada</b> o <b>Premium</b> de Paulina o Mónica.</p>');
+  L.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.voice2=b.dataset.v;save();drawVoices();say('¡Hola Avi! Soy tu tutora. Vamos a estudiar juntas, vas a ver que te va a ir re bien.')}}
+
+const scr=$('#scr');
+let view='hoy';
+function go(v,arg){view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v||(v==='tema'&&b.dataset.go==='temas')||(v==='quiz'&&b.dataset.go==='sim')));scr.scrollTop=0;(R[v]||R.hoy)(arg);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-mode],[data-topic]');if(!b||b.closest('.fc'))return;if(b.dataset.mode){startQuiz(b.dataset.mode,b.dataset.t);return}if(b.dataset.topic){go('tema',b.dataset.topic);return}go(b.dataset.go)});
+const tpl=id=>{scr.innerHTML='';scr.append($('#v-'+id).content.cloneNode(true))};
+
+const R={};
+R.hoy=()=>{tpl('hoy');mark();save();
+  const h=new Date().getHours();$('#saludo').textContent=(h<6?'Estudiando de madrugada':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches')+',';
+  {let ph='emma.jpg';try{ph=localStorage.getItem(K+'.emma')||ph}catch(e){}$('#emma').style.backgroundImage=`url(${ph})`;$('#emma svg').style.display='none'}
+  $('#emmaIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=240,k=Math.max(s/img.width,s/img.height);c.width=c.height=s;c.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);const u=c.toDataURL('image/jpeg',.85);try{localStorage.setItem(K+'.emma',u)}catch(e){}$('#emma').style.backgroundImage=`url(${u})`;$('#emma svg').style.display='none';toast('Emma ya está en la app')};img.src=URL.createObjectURL(f)};
+  const ed=$('#examDate');ed.value=S.exam||'';ed.onchange=()=>{S.exam=ed.value;save();R.hoy()};
+  if(S.exam){const d=Math.ceil((new Date(S.exam+'T00:00')-new Date(today()+'T00:00'))/864e5);$('#cDias').textContent=Math.max(d,0);$('#cDiasL').textContent=d===1?'día al examen':'días al examen'}
+  $('#cRacha').textContent=streak();
+  const st=stats();$('#cPct').textContent=st.a?Math.round(st.c/st.a*100)+'%':'–';
+  const n=S.today.n,g=20;$('#goalT').textContent=n>=g?`¡Meta cumplida! ${n} preguntas hoy`:`${g} preguntas · llevás ${n}`;$('#ringV').setAttribute('stroke-dasharray',`${Math.min(n/g,1)*100} 100`);
+  // plan: rotate topics by day, prioritize unread and weak
+  const order=[...TOP].sort((a,b)=>score(a.id)-score(b.id));const p=order.slice(0,3);
+  $('#plan').innerHTML=p.map((t,i)=>{const s=stats(t.id);const r=S.read.includes(t.id);return `<button class="card" data-topic="${t.id}"><span class="dot" style="background:${t.c}">${i+1}</span><div style="flex:1"><b>${esc(t.n)}</b><span class="mute">${r?'Leído':'Leer resumen'} · ${s.a}/${s.n} preguntas</span></div><svg class="i mute" style="transform:rotate(180deg)"><use href="#i-back"/></svg></button>`}).join('');
+  const w=TOP.map(t=>({t,s:stats(t.id)})).filter(x=>x.s.a>=2).sort((a,b)=>a.s.c/a.s.a-b.s.c/b.s.a).slice(0,4);
+  $('#weak').innerHTML=w.length?w.map(x=>`<button class="chip" data-mode="tema" data-t="${x.t.id}" style="flex:none;padding:10px 14px;background:${x.t.c};color:#fff">${esc(x.t.n)} · ${Math.round(x.s.c/x.s.a*100)}%</button>`).join(''):'<p class="mute" style="margin:0;font-size:14px">Respondé algunas preguntas y acá te muestro qué temas reforzar.</p>';
+  {const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);$('#frase').textContent=FRASES[(doy+n.getFullYear()*7)%FRASES.length]}
+};
+function score(id){const s=stats(id);return (S.read.includes(id)?2:0)+(s.a?s.c/s.a*2:0)+s.a/40}
+
+R.temas=()=>{tpl('temas');
+  $('#temasPct').textContent=`${S.read.filter(x=>x!=='otros').length} de 12 leídos`;
+  $('#tgrid').innerHTML=TOP.map(t=>{const s=stats(t.id);const pct=s.a?Math.round(s.c/s.a*100):0;return `<button class="tcard" data-topic="${t.id}" style="background:${t.c}"><small>${s.n} preguntas${S.read.includes(t.id)?' · leído':''}</small><b>${esc(t.n)}</b><div><div class="bar"><i style="width:${s.a/s.n*100}%"></i></div><small>${s.a?pct+'% aciertos':'Sin empezar'}</small></div></button>`}).join('');
+  $('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase();const out=$('#srchRes');if(v.length<3){out.innerHTML='';$('#tgrid').style.display='';return}$('#tgrid').style.display='none';
+    const hits=[];TOP.forEach(t=>{t.p.forEach(p=>{if(p.replace(/<[^>]+>/g,'').toLowerCase().includes(v))hits.push([t,p])});t.cards.forEach(c=>{if((c[0]+c[1]).toLowerCase().includes(v))hits.push([t,`<b>${esc(c[0])}</b> ${esc(c[1])}`])})});
+    out.innerHTML=hits.length?hits.slice(0,25).map(([t,p])=>`<div><small style="color:${t.c};font-weight:800">${esc(t.n)}</small><span style="display:block">${p}</span></div>`).join(''):'<p class="mute">No lo encontré en los resúmenes. Preguntale a la Tutora.</p>'};
+};
+
+R.tema=id=>{const t=T[id];scr.innerHTML=`
+  <div class="thead" style="background:${t.c}"><button class="back" data-go="temas" aria-label="Volver"><svg class="i"><use href="#i-back"/></svg></button>
+  <h2>${esc(t.n)}</h2><p>${stats(id).n} preguntas reales · ${t.cards.length} tarjetas</p>
+  <div class="acts"><button id="listen"><svg class="i"><use href="#i-play"/></svg><span>Escuchar</span></button><button data-mode="tema" data-t="${id}"><svg class="i"><use href="#i-check"/></svg>Practicar</button><button id="askT"><svg class="i"><use href="#i-spark"/></svg>Preguntar</button></div></div>
+  <div class="sec">Lo que tenés que saber</div><ul class="pts">${t.p.map(p=>`<li><span>${p}</span></li>`).join('')}</ul>
+  <div class="sec">Tarjetas de este tema</div><div class="glos">${t.cards.map(c=>`<div><b>${esc(c[0])}</b><span class="mute">${esc(c[1])}</span></div>`).join('')}</div>
+  <div class="pad" style="margin-top:18px"><button class="btn w" id="readOk">${S.read.includes(id)?'Ya lo leí ✓':'Marcar como leído'}</button></div>`;
+  $('#readOk').onclick=()=>{if(!S.read.includes(id))S.read.push(id);mark();save();toast('¡Bien! Tema leído');$('#readOk').textContent='Ya lo leí ✓'};
+  $('#askT').onclick=()=>{S.tutorT=id;save();go('tutora')};
+  const L=$('#listen');
+  L.onclick=async()=>{if(!SS&&!tts){toast('La voz no está disponible acá');return}
+    if(L.dataset.on){stopVoice();return}
+    L.dataset.on=1;L.querySelector('use').setAttribute('href','#i-stop');L.querySelector('span').textContent='Detener';
+    await say(t.n+'. '+t.p.join(' '));
+    delete L.dataset.on;L.querySelector('use').setAttribute('href','#i-play');L.querySelector('span').textContent='Escuchar'};
+};
+
+R.sim=()=>{tpl('sim');
+  const err=Q.map((q,i)=>i).filter(i=>S.ans[i]&&!S.ans[i].c);$('#errN').textContent=err.length?`${err.length} para repasar`:'Todavía no fallaste ninguna';
+  $('#savN').textContent=S.saved.length?`${S.saved.length} guardadas`:'Marcá con estrella las difíciles';
+  $('#tlist').innerHTML=TOP.map(t=>`<button data-mode="tema" data-t="${t.id}"><span style="color:${t.c}">●</span> ${esc(t.n)}</button>`).join('');
+};
+
+let QZ=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(mode,t){
+  let ids=Q.map((q,i)=>i);
+  if(mode==='tema')ids=ids.filter(i=>Q[i].t===t);
+  if(mode==='errores')ids=ids.filter(i=>S.ans[i]&&!S.ans[i].c);
+  if(mode==='guardadas')ids=ids.filter(i=>S.saved.includes(i));
+  if(!ids.length){toast(mode==='errores'?'No tenés errores para repasar':'No hay preguntas guardadas');return}
+  ids=shuffle(ids);
+  if(mode==='rapido')ids=ids.slice(0,10);
+  if(mode==='examen')ids=ids.slice(0,40);
+  QZ={mode,t,ids,i:0,ok:0,start:Date.now(),done:[]};go('quiz');
+}
+let tick=null;
+R.quiz=()=>{clearInterval(tick);const z=QZ;if(z.i>=z.ids.length)return result();
+  const qi=z.ids[z.i],q=Q[qi],t=T[q.t],exam=z.mode==='examen';
+  scr.innerHTML=`<div class="qhead"><button class="back" id="qx" aria-label="Salir"><svg class="i"><use href="#i-back"/></svg></button><div class="bar"><i style="width:${z.i/z.ids.length*100}%"></i></div><b style="font-size:14px">${z.i+1}/${z.ids.length}</b>${exam?`<span class="chip" id="clk">0:00</span>`:''}<button class="save ${S.saved.includes(qi)?'on':''}" id="sv" aria-label="Guardar"><svg class="i" style="width:20px"><use href="#i-star"/></svg></button></div>
+  <div class="qwrap"><div class="qmeta"><span class="chip" style="background:${t.c};color:#fff">${esc(t.n)}</span><span class="chip">${esc(q.s)}</span></div>
+  <p class="qtxt">${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><i>${'abcd'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+  if(exam){const c=$('#clk');const f=()=>{const s=(Date.now()-z.start)/1000|0;c.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')};f();tick=setInterval(f,1000)}
+  $('#qx').onclick=()=>{clearInterval(tick);z.i?result():go('sim')};
+  $('#sv').onclick=e=>{const b=e.currentTarget;const k=S.saved.indexOf(qi);if(k>=0)S.saved.splice(k,1);else S.saved.push(qi);b.classList.toggle('on');save();toast(k>=0?'Quitada de guardadas':'Guardada')};
+  $$('.opt').forEach(b=>b.onclick=()=>{if(z.ans!==undefined&&z.ans===qi)return;z.ans=qi;const k=+b.dataset.k,ok=k===q.a;
+    S.ans[qi]={c:ok,at:Date.now()};mark();S.today.n++;save();if(ok)z.ok++;z.done.push({qi,k,ok});
+    if(exam){z.i++;return R.quiz()}
+    $$('.opt').forEach((o,j)=>{o.disabled=true;if(j===q.a)o.classList.add('ok');else if(j===k)o.classList.add('no')});
+    $('#fb').innerHTML=`<p style="margin:0;font-weight:800;color:${ok?'var(--ok)':'var(--bad)'}">${ok?['¡Bien!','¡Exacto!','¡Eso!','Correcta'][Math.random()*4|0]:'Era la '+'abcd'[q.a]+')'}</p>${sample?`<button class="btn g w" id="why"><svg class="i"><use href="#i-spark"/></svg>¿Por qué? Explicámelo</button>`:''}<div class="why" id="whyT" hidden></div><button class="btn w" id="nx">${z.i+1<z.ids.length?'Siguiente':'Ver resultado'}</button>`;
+    $('#nx').onclick=()=>{z.i++;R.quiz()};
+    const w=$('#why');if(w)w.onclick=()=>explain(q,k,w);
+  });
+};
+async function explain(q,k,btn){btn.disabled=true;const out=$('#whyT');out.hidden=false;out.textContent='Pensando…';
+  const prompt=`Sos una tutora que prepara a Avi para la prueba de ingreso a la EUTM (Facultad de Medicina, Uruguay). Hablale en español rioplatense, cálida y clara, de "vos".
+Pregunta: ${q.q}
+Opciones: ${q.o.map((o,i)=>'abcd'[i]+') '+o).join(' | ')}
+Respuesta correcta: ${'abcd'[q.a]}) ${q.o[q.a]}
+Avi eligió: ${'abcd'[k]}) ${q.o[k]}
+Material del curso sobre el tema:
+"""${(MAT[q.t]||'').slice(0,9000)}"""
+Explicá en 3 a 5 oraciones cortas por qué la correcta es la correcta${k!==q.a?' y por qué la que eligió no':''}. Usá el material. Si sirve, terminá con un truco para recordarlo. Texto plano, sin markdown.`;
+  try{const r=await sample(prompt,{onText:({text})=>out.textContent=text});out.textContent=r.text}catch(e){out.textContent=e?.code==='rate_limited'?'Esperá un momento y probá de nuevo.':'No pude explicarlo ahora.';btn.disabled=false}}
+function result(){clearInterval(tick);const z=QZ,n=z.done.length,pct=n?Math.round(z.ok/n*100):0,s=(Date.now()-z.start)/1000|0;
+  const msg=pct>=80?'¡Estás lista!':pct>=60?'Vas muy bien':pct>=40?'Vas por buen camino':'A seguir practicando';
+  scr.innerHTML=`<div class="res"><p class="mute" style="margin:0 0 6px;font-weight:800">${z.mode==='examen'?'Examen completo':'Resultado'}</p><div class="big">${pct}%</div><h2 style="font-size:28px;margin:6px 0">${msg}</h2><p class="mute">${z.ok} de ${n} correctas${z.mode==='examen'?` · ${s/60|0} min ${s%60} s`:''}</p></div>
+  <div class="pad" style="display:grid;gap:10px">${z.done.some(d=>!d.ok)?`<button class="btn w" data-mode="errores">Repasar mis errores</button>`:''}<button class="btn g w" data-go="sim">Volver a simulacro</button><button class="btn g w" data-go="hoy">Inicio</button></div>
+  ${z.mode==='examen'?`<div class="sec">Revisión</div><div class="glos">${z.done.map(d=>{const q=Q[d.qi];return `<div><b>${d.ok?'✓':'✗'} ${esc(q.q)}</b><span class="mute">Correcta: ${'abcd'[q.a]}) ${esc(q.o[q.a])}${d.ok?'':' · Elegiste '+'abcd'[d.k]+')'}</span></div>`}).join('')}</div>`:''}`;
+}
+
+R.tutora=()=>{tpl('tutora');drawVoices()};
+
+let FC=null;
+R.cards=()=>{tpl('cards');
+  const sel=S.fcT||'all';
+  $('#fcsel').innerHTML=`<button class="${sel==='all'?'on':''}" data-ft="all">Todas</button>`+TOP.map(t=>`<button class="${t.id===sel?'on':''}" data-ft="${t.id}">${esc(t.n)}</button>`).join('');
+  $('#fcsel').onclick=e=>{const b=e.target.closest('[data-ft]');if(b){S.fcT=b.dataset.ft;save();R.cards()}};
+  const all=[];TOP.forEach(t=>t.cards.forEach((c,i)=>{if(sel==='all'||sel===t.id)all.push({t,c,k:t.id+i})}));
+  Q.forEach((q,i)=>{const ans=q.o[q.a];if(ans.length<140&&!/todas las|ninguna|ambas/i.test(ans)&&(sel===q.t||sel==='all'))all.push({t:T[q.t],c:[q.q,ans],k:'q'+i})});
+  const box=x=>S.fc[x.k]??0;
+  const counts=[0,0,0];all.forEach(x=>counts[Math.min(box(x),2)]++);['b0','b1','b2'].forEach((id,i)=>$('#'+id).textContent=counts[i]);
+  $('#fcN').textContent=`${all.length} tarjetas`;
+  const pick=()=>{const w=all.map(x=>({x,w:box(x)===0?3:box(x)===1?4:1}));let r=Math.random()*w.reduce((s,y)=>s+y.w,0);for(const y of w){if((r-=y.w)<0)return y.x}return all[0]};
+  const show=()=>{FC=pick();$('#fc').classList.remove('flip');$('#fcT').textContent=FC.t.n;$('#fcT2').textContent=FC.t.n;$('#fcQ').textContent=FC.c[0];setTimeout(()=>$('#fcA').textContent=FC.c[1],200)};
+  $('#fc').onclick=()=>$('#fc').classList.toggle('flip');
+  $('#fcOk').onclick=()=>{S.fc[FC.k]=Math.min(box(FC)+1,2);mark();save();R.cards()};
+  $('#fcNo').onclick=()=>{S.fc[FC.k]=1;mark();save();R.cards()};
+  show();
+};
+
+load();go('hoy');
+fetch('preguntas.json').then(r=>r.json()).then(q=>{Q=q;if(view==='hoy'||view==='temas'||view==='sim')R[view]()}).catch(()=>toast('No se pudieron cargar las preguntas'));
+
+}
+</script>
+</body>
+</html>
